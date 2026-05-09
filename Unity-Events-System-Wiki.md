@@ -5,12 +5,12 @@ This approach keeps scripts decoupled, reusable, and easier to maintain.
 
 # Event Flow
 Player Moves
-      ↓
-PlayerMouvement fires event
-      ↓
-ProgressBarManager receives event
-      ↓
-Progress bar updates
+      ↓  
+PlayerMouvement fires event  
+      ↓  
+ProgressBarManager receives event  
+      ↓  
+Progress bar updates  
 
 # Firing Events
 ## PlayerMouvement.cs
