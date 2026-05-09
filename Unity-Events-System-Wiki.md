@@ -50,7 +50,7 @@ The ProgressBarManager subscribes to the movement event and updates the progress
 * UpdateProgressBar becomes the listener method
 * Every time the event fires, this method executes
 
-3. **Receiving Event Data**
+3. **Receiving Event Data**  
 `private void UpdateProgressBar(float playerY)`
 `{`
     `if(playerY < finishLine.position.y)`
