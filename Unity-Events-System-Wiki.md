@@ -19,17 +19,18 @@ When movement is detected:
 The player's current Y position is sent through an event
 Other scripts can subscribe and react to it
 
-# Event Declaration
+1. **Event Declaration**  
 `public static event Action<float> OnPlayerMouvement;`
 
-## Explanation
+2. **Explanation**
 * Action<float> means the event sends a float parameter
 * In this case, the parameter is the player's Y position
 * static allows other scripts to access the event globally
 
-# Firing the Event
+3. **Firing the Event**  
 `OnPlayerMouvement?.Invoke(lastPlayerPosition.y);`
-## Explanation
+
+4. Explanation  
 * Invoke() fires the event
 * ?. safely checks if there are subscribers before invoking
 * lastPlayerPosition.y is sent to listeners
@@ -39,33 +40,33 @@ Other scripts can subscribe and react to it
 
 The ProgressBarManager subscribes to the movement event and updates the progress bar whenever the event is triggered.
 
-# Subscribing to the Event
+1. **Subscribing to the Event**  
 `private void OnEnable()`
 `{`
     `PlayerMouvement.OnPlayerMouvement += UpdateProgressBar;`
 `}`
-## Explanation
+2. **Explanation**  
 * += subscribes to the event
 * UpdateProgressBar becomes the listener method
 * Every time the event fires, this method executes
 
-# Receiving Event Data
+3. **Receiving Event Data**
 `private void UpdateProgressBar(float playerY)`
 `{`
     `if(playerY < finishLine.position.y)`
         `slider.value = 1 - (MathF.Abs(finishLine.position.y - playerY) / distance);`
 `}`
-## Explanation
+4. **Explanation**
 * playerY is received from the event
 * The progress bar value is calculated based on player progression
 * The slider updates dynamically
 
-# Unsubscribing from the Event
+# Unsubscribing from the Event  
 `private void OnDisable()`
 `{`
     `PlayerMouvement.OnPlayerMouvement -= UpdateProgressBar;`
 `}`
-## Why This Is Important
+## Why This Is Important  
 
 Always unsubscribe from events to avoid:
 
