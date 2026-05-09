@@ -4,13 +4,15 @@ The PlayerMouvement script fires an event whenever the player moves, and the Pro
 This approach keeps scripts decoupled, reusable, and easier to maintain.
 
 # Event Flow
-Player Moves  
-      ↓  
-PlayerMouvement fires event  
-      ↓  
-ProgressBarManager receives event  
-      ↓  
-Progress bar updates  
+```text
+Player Moves
+      ↓
+PlayerMouvement fires event
+      ↓
+ProgressBarManager receives event
+      ↓
+Progress bar updates
+```
 
 # Firing Events
 ## PlayerMouvement.cs
