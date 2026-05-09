@@ -4,7 +4,7 @@ The PlayerMouvement script fires an event whenever the player moves, and the Pro
 This approach keeps scripts decoupled, reusable, and easier to maintain.
 
 # Event Flow
-Player Moves
+Player Moves  
       ↓  
 PlayerMouvement fires event  
       ↓  
